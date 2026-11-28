@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { Logo } from './Logo'
 import { ArrowRight, Close, Menu, Moon, Sun } from './Icons'
@@ -18,12 +18,9 @@ export function Header() {
   const isHome = pathname === '/'
 
   const [portalPassed, setPortalPassed] = useState(!isHome)
-  const [scrollDir, setScrollDir] = useState<'up' | 'down'>('up')
   const [isScrolled, setIsScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [theme, setTheme] = useState<Theme>(getInitialTheme)
-
-  const lastScrollY = useRef(0)
 
   // Sincroniza tema
   useEffect(() => {
@@ -67,38 +64,10 @@ export function Header() {
     return () => st.kill()
   }, [isHome])
 
-  // Detecção inteligente de direção do scroll (down: esconde / up: mostra)
+  // Mantém o estado visual sincronizado com a posição da página.
   useEffect(() => {
-    lastScrollY.current = Math.max(0, window.scrollY)
-    let ticking = false
-    const threshold = 6
-
-    const updateScroll = () => {
-      const currentScrollY = Math.max(0, window.scrollY)
-      const diff = currentScrollY - lastScrollY.current
-
-      setIsScrolled(currentScrollY > 20)
-
-      if (currentScrollY <= 60) {
-        setScrollDir('up')
-      } else if (Math.abs(diff) > threshold) {
-        if (currentScrollY > lastScrollY.current && currentScrollY > 90) {
-          setScrollDir('down')
-        } else if (currentScrollY < lastScrollY.current) {
-          setScrollDir('up')
-        }
-        lastScrollY.current = currentScrollY
-      }
-
-      ticking = false
-    }
-
-    const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(updateScroll)
-        ticking = true
-      }
-    }
+    const onScroll = () => setIsScrolled(window.scrollY > 20)
+    onScroll()
 
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -113,8 +82,7 @@ export function Header() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const shouldShow =
-    open || (portalPassed && (scrollDir === 'up' || !isScrolled))
+  const shouldShow = open || portalPassed
 
   return (
     <header
