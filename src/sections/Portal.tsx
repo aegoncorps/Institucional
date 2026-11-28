@@ -231,8 +231,6 @@ export function Portal() {
             <mask id={maskId} maskUnits="userSpaceOnUse" x="30" y="20" width="210" height="70">
               <rect x="30" y="20" width="210" height="70" fill="white" />
               <rect x="160.5" y="28.5" width="65" height="31" rx="15.5" fill="black" />
-              <path fill="black" fillRule="evenodd" d={LOGO_PATHS.gMaskRing} />
-              <path fill="black" d={LOGO_PATHS.gMaskStem} />
             </mask>
           </defs>
 
@@ -251,7 +249,6 @@ export function Portal() {
           {/* Camada Azul: Switch + círculo do "g" no Azul System Wake oficial */}
           <g ref={blueSwitch} fill="#0045ba">
             <rect x="122" y="25" width="107.5" height="38" rx="19" mask={`url(#${maskId})`} />
-            <circle cx="141" cy="44" r="9.2" />
             <g ref={onGroup} fill="#ffffff">
               <path fillRule="evenodd" d={LOGO_PATHS.o} />
               <path d={LOGO_PATHS.n} />
