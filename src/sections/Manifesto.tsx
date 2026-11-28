@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import { gsap } from '../lib/motion'
-import { OnSwitchBadge } from '../components/Logo'
+import { OnBrandPill } from '../components/Logo'
 import { ArrowRight } from '../components/Icons'
 
 const TEXT =
@@ -56,9 +56,9 @@ export function Manifesto() {
         <p className="eyebrow">Manifesto</p>
         <h2 className="manifesto__text">{words}</h2>
         <div className="manifesto__aside">
-          <OnSwitchBadge className="manifesto__switch" />
+          <OnBrandPill className="manifesto__switch" />
           <p>
-            Tudo se resolve no mesmo botão. Encontramos o que precisa ser ativado, damos direção à ideia e
+            Todas as soluções começam no ON. Encontramos o que precisa ser ativado, damos direção à ideia e
             construímos o próximo movimento com você.
           </p>
           <Link to="/sobre" className="btn btn--ghost btn--sm manifesto__cta">

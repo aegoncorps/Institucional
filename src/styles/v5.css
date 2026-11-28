@@ -1,4 +1,5 @@
 /* AEGON v5 — do off ao on. Cenas próprias, respiro editorial e leitura contínua. */
+@font-face { font-family: 'Mulish'; src: url('/assets/brand/mulish-variable.ttf') format('truetype'); font-style: normal; font-weight: 200 900; font-display: swap; }
 :root {
   --v5-cream: #fff1e4;
   --v5-blue: #0045ba;
@@ -6,6 +7,17 @@
   --v5-ink: #07182e;
   --v5-sun: #ffc33d;
 }
+.portal__headline .eyebrow::after { content: ''; width: 26px; height: 2px; background: var(--gold); display: inline-block; margin-left: 12px; vertical-align: middle; }
+.portal__headline h1 { margin-bottom: 10px; font-weight: 800; }
+.portal__headline .lead { font-weight: 400; margin-bottom: 18px; }
+.portal__on-pill { font-size: .65em; height: .75em; padding: .1em .3em; }
+.portal__on-pill .brand-on-pill__glyph { height: .52em; }
+.manifesto::before { background-repeat: no-repeat; background-size: cover; opacity: .025; }
+.manifesto__text { margin-bottom: 30px; }
+.manifesto__switch { flex: none; font-size: 28px; height: 1em; padding: .16em .38em; }
+.pillar-copy { gap: 22px; }
+.pillar-copy__number { line-height: 1; }
+.pillar-copy__kicker { margin-bottom: 4px; }
 
 .sr-only {
   position: absolute;
@@ -120,6 +132,9 @@
   pointer-events: none;
 }
 .v5-bridge__aperture svg { width: 65%; color: rgba(0,69,186,.16); }
+.v5-bridge .eyebrow { color: #073a85; }
+.v5-bridge .eyebrow::before { background: currentColor; }
+.v5-bridge__aperture svg { width: 80%; }
 .v5-bridge__content { position: relative; z-index: 1; padding-block: 120px; }
 .v5-bridge h2 { max-width: 12ch; font-size: clamp(3.5rem, 7vw, 8rem); line-height: .97; letter-spacing: -.07em; }
 .v5-bridge h2 em { font-style: normal; color: var(--v5-blue); }
@@ -327,7 +342,7 @@
 .products-showcase__content { position: absolute; z-index: 2; left: clamp(28px, 5vw, 90px); top: 46%; width: min(36%, 500px); transform: translateY(-46%); animation: products-copy-in .58s .06s cubic-bezier(.2,.8,.2,1) both; }
 .products-showcase__content .eyebrow { margin-bottom: 28px; color: var(--v5-sun); }
 .products-showcase__kicker { display: block; margin-bottom: 12px; color: #d6e6fc; font-size: .8rem; font-weight: 800; }
-.products-showcase__content h2 { margin: 0; font-size: clamp(2.8rem, 4.6vw, 5.8rem); line-height: .88; letter-spacing: -.07em; text-wrap: balance; }
+.products-showcase__content h2 { margin: 0; font-size: clamp(2.8rem, 4.6vw, 5.8rem); line-height: 1.06; letter-spacing: -.045em; text-wrap: balance; }
 .products-showcase__summary { max-width: 36ch; margin: 22px 0 0; color: #d6e2f2; font-size: 1rem; line-height: 1.55; }
 .products-showcase__actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 28px; }
 .products-showcase__rail { position: absolute; z-index: 3; left: 50%; right: clamp(28px, 5vw, 90px); bottom: 108px; display: flex; justify-content: flex-end; align-items: flex-end; gap: clamp(10px, 1.4vw, 20px); animation: products-rail-in .6s cubic-bezier(.2,.8,.2,1) both; }

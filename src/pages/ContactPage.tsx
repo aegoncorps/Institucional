@@ -104,7 +104,7 @@ export function ContactPage() {
             <p>Três respostas bastam para começar. Conte o que você imagina e seguimos a conversa com direção.</p>
             <div className="contact-v5__brand" aria-hidden="true">
               <OnBrandSymbol />
-              <span>Tudo se resolve<br />no mesmo botão.</span>
+              <span>Todas as soluções<br />começam no ON.</span>
             </div>
           </div>
 

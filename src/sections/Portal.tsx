@@ -255,21 +255,17 @@ export function Portal() {
 
           {/* Camada Azul: Switch + círculo do "g" no Azul System Wake oficial */}
           <g ref={blueSwitch} fill="#0045ba">
-            <rect x="122" y="25" width="107.5" height="38" rx="19" mask={`url(#${maskId})`} />
-            <circle cx="141" cy="44" r="9.2" />
+            <image href="/assets/brand/logo-part-2.png" x="122" y="25" width="107.5" height="38" />
           </g>
 
           {/* Camada Branca: Letras "aeg" */}
           <g ref={aegGroup} fill="#ffffff">
-            <path fillRule="evenodd" d={LOGO_PATHS.a} />
-            <path fillRule="evenodd" d={LOGO_PATHS.e} />
-            <path fillRule="evenodd" d={LOGO_PATHS.g} />
+            <image href="/assets/brand/logo-part-4.png" x="38" y="25" width="123" height="56" />
           </g>
 
           {/* Camada Branca: Letras "on" dentro da janela do portal */}
           <g ref={onGroup} fill="#ffffff">
-            <path fillRule="evenodd" d={LOGO_PATHS.o} />
-            <path d={LOGO_PATHS.n} />
+            <image href="/assets/brand/logo-part-3.png" x="167" y="32" width="51" height="24" />
           </g>
         </svg>
       </div>
