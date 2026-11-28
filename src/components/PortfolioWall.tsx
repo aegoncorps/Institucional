@@ -34,7 +34,7 @@ export function PortfolioWall() {
     <div className="portfolio-wall" ref={root} aria-label="Projetos em destaque">
       <div className="portfolio-wall__stage">
         <div className="portfolio-wall__type" aria-hidden="true">
-          {Array.from({ length: 7 }, (_, i) => <span key={i}>EAGLE · EAGLE · EAGLE ·</span>)}
+          {Array.from({ length: 7 }, (_, i) => <span key={i}>AEGON · AEGON · AEGON ·</span>)}
         </div>
         <div className="portfolio-wall__caption"><span>AEGON / PROJETOS</span><span>Role para explorar</span></div>
         <div className="portfolio-wall__track">
