@@ -1,164 +1,41 @@
 import { Link } from 'react-router'
-import { Logo } from './Logo'
-import {
-  ArrowRight,
-  GitHub,
-  Instagram,
-  LinkedIn,
-  TwitterX,
-  WhatsApp,
-  YouTube,
-} from './Icons'
-import { whatsappLink } from '../config'
-import { company } from '../data/site'
+import { useEffect, useState } from 'react'
+import { testimonials, company } from '../data/site'
+import { ParticleLogo } from './ParticleLogo'
+
+const columns = [
+  { title: 'Explorar', links: [{ label: 'Soluções', to: '/solucoes' }, { label: 'Produtos', to: '/produtos' }, { label: 'Portfólio', to: '/portfolio' }, { label: 'Ferramentas ON', to: '/#ferramentas' }] },
+  { title: 'Aegon', links: [{ label: 'Quem somos', to: '/sobre' }, { label: 'Insights', to: '/insights' }, { label: 'Carreiras', to: '/carreiras' }, { label: 'Contato', to: '/contato' }] },
+  { title: 'Informações', links: [{ label: 'Privacidade', to: '/privacidade' }, { label: 'Termos de uso', to: '/termos' }, { label: 'Fale com a gente', to: '/contato' }] },
+]
 
 export function Footer() {
-  const currentYear = new Date().getFullYear()
-
-  const navColumns = [
-    {
-      title: 'Produtos & Tech',
-      links: [
-        { label: 'BWS 365 Cockpit', to: '/portfolio/bws-365-cockpit' },
-        { label: 'Gestão Financeira Modular', to: '/produtos/financeiro' },
-        { label: 'Consultoria PMEs', to: '/produtos/consultoria' },
-        { label: 'Assistente de Compras', to: '/produtos/compras' },
-        { label: 'Projeto Andresa (IA)', to: '/produtos/andresa' },
-        { label: 'Todos os Produtos', to: '/produtos' },
-      ],
-    },
-    {
-      title: 'Soluções & Pilares',
-      links: [
-        { label: '01 · Estratégia & Diagnóstico', to: '/solucoes/estrategia' },
-        { label: '02 · Criação, Branding & UX', to: '/solucoes/criacao' },
-        { label: '03 · Tecnologia & Sistemas', to: '/solucoes/tecnologia' },
-        { label: 'Visão Geral de Soluções', to: '/solucoes' },
-        { label: 'Solicitar Diagnóstico', to: '/contato' },
-      ],
-    },
-    {
-      title: 'Portfólio & Cases',
-      links: [
-        { label: 'Explorar Portfólio Completo', to: '/portfolio' },
-        { label: 'Cases de Sistemas & SaaS', to: '/portfolio?area=sistemas' },
-        { label: 'Cases de Branding & Marca', to: '/portfolio?area=branding' },
-        { label: 'Cases de Design & UX/UI', to: '/portfolio?area=design' },
-        { label: 'Cases de Consultoria', to: '/portfolio?area=consultoria' },
-        { label: 'Insights & Artigos', to: '/insights' },
-      ],
-    },
-    {
-      title: 'Empresa',
-      links: [
-        { label: 'Quem Somos & História', to: '/sobre' },
-        { label: 'Nossos Sócios & Liderança', to: '/sobre#equipe' },
-        { label: 'Como Ligamos (Processo)', to: '/sobre#processo' },
-        { label: 'Carreiras (Trabalhe Conosco)', to: '/carreiras' },
-        { label: 'Fale Conosco', to: '/contato' },
-      ],
-    },
-  ]
-
-  const socialLinks = [
-    { label: 'Instagram', icon: <Instagram size={17} />, href: 'https://instagram.com' },
-    { label: 'LinkedIn', icon: <LinkedIn size={17} />, href: 'https://linkedin.com' },
-    { label: 'YouTube', icon: <YouTube size={17} />, href: 'https://youtube.com' },
-    { label: 'X (Twitter)', icon: <TwitterX size={15} />, href: 'https://x.com' },
-    { label: 'GitHub', icon: <GitHub size={17} />, href: 'https://github.com' },
-    { label: 'WhatsApp', icon: <WhatsApp size={17} />, href: whatsappLink() },
-  ]
-
-  const legalLinks = [
-    { label: 'Termos de Uso', to: '/termos' },
-    { label: 'Política de Privacidade', to: '/privacidade' },
-    { label: 'Trabalhe Conosco', to: '/carreiras' },
-    { label: 'Contato Comercial', to: '/contato' },
-  ]
-
+  const [viewport, setViewport] = useState('')
+  useEffect(() => {
+    const update = () => setViewport(`${window.innerWidth} × ${window.innerHeight}`)
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [])
   return (
-    <footer className="site-footer" id="rodape" aria-label="Rodapé institucional Aegon">
-      <div className="site-footer__container">
-        <div className="site-footer__grid">
-          {navColumns.map((col) => (
-            <div key={col.title} className="site-footer__col">
-              <h4 className="site-footer__title">{col.title}</h4>
-              <ul className="site-footer__list">
-                {col.links.map((link) => (
-                  <li key={link.label}>
-                    <Link to={link.to} className="site-footer__link">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+    <footer className="footer-v6" id="rodape" aria-label="Rodapé institucional Aegon">
+      <section className="footer-v6__voices" aria-labelledby="footer-voices-title">
+        <div className="footer-v6__wrap"><p className="footer-v6__eyebrow">DEPOIMENTOS ILUSTRATIVOS</p><h2 id="footer-voices-title">Boas histórias.<br /><span>Construídas em conjunto.</span></h2></div>
+        <div className="footer-v6__quotes">{testimonials.map((item) => <blockquote key={item.author}><div className="footer-v6__person"><span>{item.author.split(' ').map(part => part[0]).slice(0, 2).join('')}</span><div><strong>{item.author}</strong><small>{item.role}</small></div></div><p>“{item.quote}”</p></blockquote>)}</div>
+      </section>
 
-          {/* Coluna de Destaque da Marca */}
-          <div className="site-footer__brand-col">
-            <Link to="/" className="site-footer__brand-logo" aria-label="Aegon, voltar ao início">
-              <Logo label={false} />
-            </Link>
-            <p className="site-footer__bio">
-              A Aegon é um ecossistema integrado de estratégia de negócios, criação de alto impacto
-              e engenharia tecnológica. Transformamos desafios complexos em produtos digitais
-              escaláveis com propósito humano. Tudo no mesmo botão. Juntos, on.
-            </p>
+      <section className="footer-v6__offer" aria-labelledby="footer-offer-title">
+        <p className="footer-v6__eyebrow">UMA IDEIA PARA O FUTURO</p><h2 id="footer-offer-title"><span>Uma parceria.</span><br />Muitas possibilidades.</h2>
+        <div className="footer-v6__offer-card"><div className="footer-v6__offer-head"><div><strong>Aegon ON</strong><small>Plano mensal demonstrativo</small></div><div><strong>R$ 99</strong><small>/ mês · valor ilustrativo</small></div></div><ul><li>Estratégia para os próximos passos</li><li>Criação e tecnologia em movimento</li><li>Acesso às ferramentas ON em evolução</li><li>Acompanhamento para seu projeto</li></ul><Link to="/contato" className="footer-v6__offer-button">Conversar sobre meu projeto</Link><small>Conceito de plano e preço sujeito a definição.</small></div>
+      </section>
 
-            <div className="site-footer__contact-card">
-              <span className="site-footer__contact-kicker">Atendimento Estratégico</span>
-              <Link to="/contato" className="site-footer__cta-link">
-                <span>Iniciar um projeto com a Aegon</span>
-                <ArrowRight size={16} />
-              </Link>
-              <div className="site-footer__meta-info">
-                <span>{company.cities.join(' · ')}</span>
-                <a href={`mailto:${company.email}`} className="site-footer__email-link">
-                  {company.email}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="site-footer__divider" />
-
-        <div className="site-footer__bottom-bar">
-          <div className="site-footer__socials" aria-label="Redes sociais da Aegon">
-            {socialLinks.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="site-footer__social-btn"
-                aria-label={item.label}
-                title={item.label}
-              >
-                {item.icon}
-              </a>
-            ))}
-          </div>
-
-          <nav className="site-footer__legal-nav" aria-label="Links legais e privacidade">
-            {legalLinks.map((item) => (
-              <Link key={item.label} to={item.to} className="site-footer__legal-link">
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="site-footer__copyright">
-            © {currentYear} AEGON. Todos os direitos reservados.
-          </div>
-        </div>
-
-        <div className="site-footer__corporate">
-          {company.legalName} · CNPJ: {company.cnpj} · {company.address} · Central de Atendimento:{' '}
-          {company.email}
-        </div>
+      <div className="footer-v6__wrap footer-v6__navigation">
+        <div className="footer-v6__contact"><span className="footer-v6__eyebrow">VAMOS CONVERSAR</span><h2>Uma boa ideia começa com um oi.</h2><a href={`mailto:${company.email}`}>{company.email} <span aria-hidden="true">↗</span></a><p>Conte o que você quer colocar em movimento.</p></div>
+        {columns.map((column) => <nav key={column.title} aria-label={column.title}><h3>{column.title}</h3>{column.links.map((item) => <Link key={item.label} to={item.to}>{item.label}</Link>)}</nav>)}
       </div>
+
+      <div className="footer-v6__mark"><ParticleLogo /></div>
+      <div className="footer-v6__wrap footer-v6__bottom"><div><strong>© {new Date().getFullYear()} Aegon</strong><span>Feito no Brasil</span></div><div><strong>Instagram</strong><span>Perfil em definição</span></div><div><strong>Sua tela</strong><span>{viewport || 'Experiência responsiva'}</span></div><div><strong>Tipografia</strong><span>Mulish</span></div><div><strong>Pagamento</strong><span>Formas em definição</span></div></div>
     </footer>
   )
 }

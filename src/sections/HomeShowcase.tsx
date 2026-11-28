@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import { gsap, prefersReducedMotion } from '../lib/motion'
-import { stats, clients, testimonials } from '../data/site'
+import { stats, clients } from '../data/site'
 import { ArrowRight } from '../components/Icons'
 import { PortfolioWall } from '../components/PortfolioWall'
 
@@ -129,28 +129,6 @@ export function HomeShowcase() {
           </div>
         </div>
 
-        {/* Citações Editoriais de Clientes */}
-        <div className="editorial-quotes-wrap">
-          <p className="eyebrow">Depoimentos ilustrativos</p>
-          <div className="editorial-rule" data-scroll-line />
-          <div className="editorial-quotes" data-scroll-stagger>
-            {testimonials.map((t, i) => (
-              <blockquote className="editorial-quote" key={t.author}>
-                <span className="editorial-quote__mark" aria-hidden="true">
-                  “
-                </span>
-                <p>{t.quote}</p>
-                <footer>
-                  <div>
-                    <strong>{t.author}</strong>
-                    <span>{t.role}</span>
-                  </div>
-                  <span className="editorial-quote__num">0{i + 1}</span>
-                </footer>
-              </blockquote>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   )
