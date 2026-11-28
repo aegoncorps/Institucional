@@ -6,6 +6,7 @@ import { Products } from '../sections/Products'
 import { HomeShowcase } from '../sections/HomeShowcase'
 import { FinalCta } from '../sections/FinalCta'
 import { ActivationBridge } from '../components/ExperienceScenes'
+import { ToolsOrbit } from '../components/ToolsOrbit'
 
 export function HomePage() {
   usePageMeta({
@@ -21,6 +22,7 @@ export function HomePage() {
         <Manifesto />
         <ActivationBridge />
         <Pillars />
+        <ToolsOrbit />
         <Products />
         <HomeShowcase />
         <FinalCta />
