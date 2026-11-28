@@ -14,7 +14,8 @@
 .portal__on-pill .brand-on-pill__glyph { height: .52em; }
 .manifesto::before { background-repeat: no-repeat; background-size: cover; opacity: .025; }
 .manifesto__text { margin-bottom: 30px; }
-.manifesto__switch { flex: none; font-size: 28px; height: 1em; padding: .16em .38em; }
+.manifesto__switch { flex: none; width: 76px; height: 34px; padding: 0; margin: 0; }
+.manifesto__switch .brand-on-pill__glyph { width: 34px; height: auto; }
 .pillar-copy { gap: 22px; }
 .pillar-copy__number { line-height: 1; }
 .pillar-copy__kicker { margin-bottom: 4px; }
