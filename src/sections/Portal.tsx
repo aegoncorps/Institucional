@@ -158,19 +158,14 @@ export function Portal() {
         tl.to(hint.current, { opacity: 0, y: 24, duration: 0.08 }, 0)
           .to(logoLight.current, { opacity: 0, scale: 2, duration: 0.35 }, 0)
           .to(
-            onGroup.current,
-            { scale: 2.4, opacity: 0, svgOrigin: '193 44', duration: 0.26, ease: 'power1.in' },
-            0.02,
-          )
-          .to(
             aegGroup.current,
-            { x: -65, opacity: 0, filter: 'blur(8px)', duration: 0.34, ease: 'power1.in' },
+            { x: -65, opacity: 0, duration: 0.34, ease: 'power1.in' },
             0.02,
           )
           .to(
             blueSwitch.current,
             { scale: 2.8, opacity: 0, svgOrigin: '193 44', duration: 0.38, ease: 'power2.in' },
-            0.05,
+            0.02,
           )
           // Expansão do portal com bordas 100% arredondadas (stadium/cápsula contínua)
           .to(state, { p: 1, duration: 0.72, ease: 'power2.inOut', onUpdate: apply }, 0.06)
@@ -257,6 +252,10 @@ export function Portal() {
           <g ref={blueSwitch} fill="#0045ba">
             <rect x="122" y="25" width="107.5" height="38" rx="19" mask={`url(#${maskId})`} />
             <circle cx="141" cy="44" r="9.2" />
+            <g ref={onGroup} fill="#ffffff">
+              <path fillRule="evenodd" d={LOGO_PATHS.o} />
+              <path d={LOGO_PATHS.n} />
+            </g>
           </g>
 
           {/* Camada Branca: Letras "aeg" */}
@@ -266,11 +265,6 @@ export function Portal() {
             <path fillRule="evenodd" d={LOGO_PATHS.g} />
           </g>
 
-          {/* Camada Branca: Letras "on" dentro da janela do portal */}
-          <g ref={onGroup} fill="#ffffff">
-            <path fillRule="evenodd" d={LOGO_PATHS.o} />
-            <path d={LOGO_PATHS.n} />
-          </g>
         </svg>
       </div>
 
